@@ -2,12 +2,8 @@ const convertButton = document.querySelector('.convert-button');
 
 const currencySelectConverted = document.querySelector(".currency-select-converted")
 
-const currencySelectToConvert = document.querySelector(".currency-select-to-convert")
-
 function convertValues() {
     const inputCurrencyValue = document.querySelector(".input-currency").value
-
-    const currencyValueToConvert = document.querySelector(".currency-value-to-convert")
 
     const currencyValueConverted = document.querySelector(".currency-value")
 
@@ -15,8 +11,6 @@ function convertValues() {
     const euroToday = 6.2
     const libraToday = 7.2
     const bitcoinToday = 100
-    // const realToday = 
-
 
 
     if (currencySelectConverted.value == "dolar") {
@@ -49,14 +43,15 @@ function convertValues() {
     }
 
 
-    currencyValueToConvert.innerHTML = new Intl.NumberFormat("pt-BR", {
-        style: "currency",
-        currency: "BRL"
-    }).format(inputCurrencyValue)
+    // currencyValueToConvert.innerHTML = new Intl.NumberFormat("pt-BR", {
+    //     style: "currency",
+    //     currency: "BRL"
+    // }).format(inputCurrencyValue)
 
 }
 
-function changeCurrrency() {
+
+function changeCurrency() {
     const currencyName = document.querySelector("#currency-name")
     const currencyImage = document.querySelector(".currency-img")
 
@@ -81,9 +76,13 @@ function changeCurrrency() {
         currencyImage.src = "./assets/images/bitcoin.png"
     }
 
-    convertValues()
+    if (currencySelectConverted.value == "real") {
+        currencyName.innerHTML = "Real"
+        currencyImage.src = "./assets/images/real.png"
+    }
 
+    convertValues()
 }
 
-currencySelectConverted.addEventListener("change", changeCurrrency)
+currencySelectConverted.addEventListener("change", changeCurrency)
 convertButton.addEventListener("click", convertValues)
